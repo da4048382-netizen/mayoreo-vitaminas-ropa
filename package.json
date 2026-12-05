@@ -4,7 +4,8 @@
   "description": "Vitalook — Tienda elegante de vitaminas, suplementos, moda para toda la familia, maquillaje, cuidado personal y accesorios.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "vercel-build": "node -e \"console.log('Vitalook listo para Vercel')\""
   },
   "engines": {
     "node": "22.x"
