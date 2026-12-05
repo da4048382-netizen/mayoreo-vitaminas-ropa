@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F1E7"/>
+      <stop offset="100%" stop-color="#E6DEC9"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5C57B"/>
+      <stop offset="50%" stop-color="#C69749"/>
+      <stop offset="100%" stop-color="#9B6E28"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="480" cy="110" r="140" fill="#1B4332" opacity="0.14"/>
+  <circle cx="110" cy="490" r="170" fill="url(#gold)" opacity="0.12"/>
+  <rect x="44" y="44" width="512" height="512" rx="34" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.45"/>
+  <g transform="translate(300,255)">
+    <circle cx="0" cy="0" r="118" fill="#FFFFFF" opacity="0.72"/>
+    <circle cx="0" cy="0" r="108" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.8"/>
+    <rect x="-40" y="-34" width="80" height="84" rx="12" fill="#183D27"/>
+     <rect x="-34" y="-52" width="68" height="20" rx="5" fill="url(#gold)"/>
+     <path d="M-24 12 h48 M-18 0 v24 M18 0 v24" stroke="#FBF8F3" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="300" y="438" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#122D1E">CREATINA PURA 100%</text>
+  <text x="300" y="476" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" letter-spacing="3" fill="#8C6426">FUERZA &amp; RECUPERACIÓN</text>
+</svg>

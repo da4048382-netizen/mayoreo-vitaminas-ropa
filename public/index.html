@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vitalook — Vive bien • Compra mejor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      Asesoría directa por WhatsApp · <strong>Vitaminas &amp; Gimnasio:</strong> 313 344 6721 ·
+      <strong>Moda, Maquillaje, Cuidado &amp; Accesorios:</strong> 313 612 6191
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-link">
+          <img src="/assets/logo.jpg" alt="Logo Vitalook" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">Vita<span>look</span></span>
+            <span class="brand-tagline">Vive bien • Compra mejor</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#universos" data-jump-group="salud">Vitaminas &amp; Gym</a>
+          <a href="#universos" data-jump-group="moda">Moda &amp; Belleza</a>
+          <a href="#catalogo">Catálogo</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#catalogo" class="btn btn-gold">Ver Productos</a>
+          <a href="/admin" class="btn btn-admin">🔒 Ingreso solo administradores</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-eyebrow">Bienestar Integral &amp; Estilo Sofisticado</span>
+            <h1 class="hero-title">
+              Cuida tu cuerpo, <em>eleva tu estilo</em> y disfruta cada día.
+            </h1>
+            <p class="hero-desc">
+              En <strong>Vitalook</strong> reunimos lo mejor para ti y tu familia: vitaminas, suplementos
+              dietarios y de gimnasio, ropa elegante para niño, hombre, mujer y adulto, maquillaje,
+              cuidado personal y accesorios con atención cálida por WhatsApp.
+            </p>
+            <div class="hero-ctas">
+              <button type="button" class="btn btn-primary" data-jump-group="salud">
+                Explorar Vitaminas &amp; Gym
+              </button>
+              <button type="button" class="btn btn-outline" data-jump-group="moda">
+                Ver Moda, Belleza &amp; Accesorios
+              </button>
+            </div>
+            <div class="hero-pillars">
+              <div class="pillar-item">
+                <strong>Salud &amp; Energía</strong>
+                <span>Vitaminas, dietarios y gym</span>
+              </div>
+              <div class="pillar-item">
+                <strong>Moda para Todos</strong>
+                <span>Niño, mujer, hombre y adulto</span>
+              </div>
+              <div class="pillar-item">
+                <strong>Asesoría Cercana</strong>
+                <span>Respuesta rápida por WhatsApp</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-card">
+              <img src="/assets/logo.jpg" alt="Vitalook - Vive bien, Compra mejor" />
+              <div class="floating-pill floating-pill--top">
+                <strong>Salud &amp; Vitaminas</strong>
+                <span>WhatsApp 313 344 6721</span>
+              </div>
+              <div class="floating-pill floating-pill--bottom">
+                <strong>Moda &amp; Accesorios</strong>
+                <span>WhatsApp 313 612 6191</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="universes" id="universos">
+        <div class="container universe-grid">
+          <button type="button" class="universe-card universe-card--salud" data-jump-group="salud">
+            <span class="universe-badge">Salud, Bienestar &amp; Fitness</span>
+            <h2>Vitaminas, Suplementos Dietarios y Gimnasio</h2>
+            <p>
+              Multivitamínicos, colágeno, proteínas, creatina y fórmulas pensadas para potenciar tu
+              salud, rendimiento físico y vitalidad diaria.
+            </p>
+            <div class="universe-footer">
+              <span>Asesoría directa: 313 344 6721</span>
+              <span>Explorar sección →</span>
+            </div>
+          </button>
+
+          <button type="button" class="universe-card universe-card--moda" data-jump-group="moda">
+            <span class="universe-badge">Moda, Cuidado &amp; Accesorios</span>
+            <h2>Ropa para Toda la Familia, Maquillaje &amp; Cuidado</h2>
+            <p>
+              Prendas cómodas y sofisticadas para niño, hombre, mujer y adulto, junto con maquillaje,
+              cuidado facial y accesorios únicos.
+            </p>
+            <div class="universe-footer">
+              <span>Asesoría directa: 313 612 6191</span>
+              <span>Explorar sección →</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalogo">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Nuestro Catálogo Seleccionado</h2>
+              <p class="section-subtitle">
+                Haz clic en cualquier producto para conocer sus detalles y pedir información directa por WhatsApp.
+              </p>
+            </div>
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Buscar vitamina, proteína, camisa, maquillaje..."
+                aria-label="Buscar productos"
+              />
+            </div>
+          </div>
+
+          <div class="filter-controls">
+            <div class="group-tabs" role="tablist" aria-label="Filtrar por sección">
+              <button type="button" class="tab-btn active" data-group="all">Todo el Catálogo</button>
+              <button type="button" class="tab-btn" data-group="salud">
+                Vitaminas &amp; Gimnasio (313 344 6721)
+              </button>
+              <button type="button" class="tab-btn" data-group="moda">
+                Ropa, Belleza &amp; Accesorios (313 612 6191)
+              </button>
+            </div>
+
+            <div class="category-pills" id="categoryPills">
+              <!-- Categorías dinámicas -->
+            </div>
+          </div>
+
+          <div class="catalog-meta">
+            <span id="resultsCount">Cargando productos...</span>
+            <span id="activeAdvisorHint">Asesoría personalizada por WhatsApp</span>
+          </div>
+
+          <div class="product-grid" id="productGrid">
+            <!-- Tarjetas de productos -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal detalle de producto -->
+    <div class="modal-backdrop" id="productModal" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button type="button" class="modal-close" id="modalClose" aria-label="Cerrar detalle">✕</button>
+        <div class="modal-media">
+          <img id="modalImage" src="/assets/logo.jpg" alt="" />
+        </div>
+        <div class="modal-content">
+          <div class="modal-tags" id="modalTags"></div>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <div class="modal-price" id="modalPrice"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <div class="advisor-box" id="modalAdvisorBox"></div>
+
+          <div class="modal-actions">
+            <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+              💬 Pedir información por WhatsApp
+            </a>
+            <button type="button" class="btn btn-outline" id="modalSecondaryClose">
+              Seguir viendo el catálogo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <img src="/assets/logo.jpg" alt="Vitalook" />
+              <h3>Vitalook</h3>
+            </div>
+            <p>
+              Vive bien • Compra mejor. Un espacio acogedor, elegante y confiable para encontrar
+              bienestar, moda para toda la familia, maquillaje, cuidado personal y accesorios.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Líneas de WhatsApp</h4>
+            <a href="https://wa.me/573133446721" target="_blank" rel="noopener noreferrer">
+              🌿 Vitaminas &amp; Suplementos: +57 313 344 6721
+            </a>
+            <a href="https://wa.me/573136126191" target="_blank" rel="noopener noreferrer">
+              ✨ Ropa, Belleza &amp; Accesorios: +57 313 612 6191
+            </a>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navegación</h4>
+            <a href="#inicio">Inicio</a>
+            <a href="#catalogo">Catálogo de Productos</a>
+            <a href="/admin">Portal de Administradores</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Vitalook — Vive bien • Compra mejor</span>
+          <span>Atención personalizada por WhatsApp</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/store.js"></script>
+  </body>
+</html>

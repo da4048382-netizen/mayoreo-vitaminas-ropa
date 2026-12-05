@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Administrativo — Vitalook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body>
+    <!-- PANTALLA DE LOGIN -->
+    <section class="login-shell" id="loginView">
+      <div class="login-card">
+        <div class="login-brand">
+          <img src="/assets/logo.jpg" alt="Vitalook Logo" />
+          <h1>Portal Administrativo</h1>
+          <p>Ingresa tus credenciales para gestionar productos y categorías.</p>
+        </div>
+
+        <div class="alert alert-error hidden" id="loginError"></div>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginUsername">Usuario administrador</label>
+            <input
+              type="text"
+              id="loginUsername"
+              name="username"
+              autocomplete="username"
+              placeholder="Ej: DavidAlcaraz23"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Contraseña</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Ingresa tu contraseña"
+                required
+              />
+              <button type="button" class="toggle-pass" id="togglePassBtn">Ver</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">
+            Ingresar al Panel
+          </button>
+        </form>
+
+        <a href="/" class="login-back">← Volver a la tienda Vitalook</a>
+      </div>
+    </section>
+
+    <!-- DASHBOARD ADMINISTRATIVO -->
+    <div id="dashboardView" class="hidden">
+      <header class="admin-header">
+        <div class="admin-header-inner">
+          <div class="admin-brand">
+            <img src="/assets/logo.jpg" alt="Vitalook" />
+            <div>
+              <strong>Vitalook Admin</strong>
+              <span>Gestión de Catálogo, Precios, Imágenes y Categorías</span>
+            </div>
+          </div>
+
+          <div class="admin-header-actions">
+            <span class="admin-user-pill" id="adminWelcome">Administrador</span>
+            <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+              Ver Tienda Pública ↗
+            </a>
+            <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">
+              Cerrar sesión
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <div class="alert hidden" id="cloudStorageNotice" style="background: #fff8e6; border-color: #e5c687; color: #7c5819;"></div>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Productos publicados</div>
+            <div class="stat-value" id="statActiveProducts">0</div>
+            <div class="stat-sub" id="statTotalProducts">0 registrados en total</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Categorías activas</div>
+            <div class="stat-value" id="statCategories">0</div>
+            <div class="stat-sub">Organizadas por línea</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Vitaminas &amp; Gym</div>
+            <div class="stat-value" id="statSaludProducts">0</div>
+            <div class="stat-sub">WhatsApp 313 344 6721</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Moda, Belleza &amp; Accesorios</div>
+            <div class="stat-value" id="statModaProducts">0</div>
+            <div class="stat-sub">WhatsApp 313 612 6191</div>
+          </div>
+        </section>
+
+        <div class="workspace-tabs">
+          <button type="button" class="ws-tab active" data-tab="products">
+            Gestionar Productos
+          </button>
+          <button type="button" class="ws-tab" data-tab="categories">
+            Gestionar Categorías
+          </button>
+          <button type="button" class="ws-tab" data-tab="admins">
+            Administradores
+          </button>
+        </div>
+
+        <!-- TAB PRODUCTOS -->
+        <section id="tabProducts" class="panel-grid">
+          <div class="card">
+            <h2 class="card-title" id="productFormTitle">Agregar Nuevo Producto</h2>
+            <p class="card-subtitle">
+              Sube la imagen, define precio, categoría y descripción para publicarlo en la tienda.
+            </p>
+
+            <form id="productForm">
+              <input type="hidden" id="prodId" />
+
+              <div class="field">
+                <label for="prodName">Nombre del producto *</label>
+                <input
+                  type="text"
+                  id="prodName"
+                  placeholder="Ej: Proteína Whey Gold 2 lb"
+                  required
+                />
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label for="prodPrice">Precio (COP $) *</label>
+                  <input type="number" id="prodPrice" min="0" step="500" placeholder="85000" required />
+                </div>
+                <div class="field">
+                  <label for="prodCategory">Categoría *</label>
+                  <select id="prodCategory" required></select>
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label for="prodAudience">Público o enfoque</label>
+                  <input
+                    type="text"
+                    id="prodAudience"
+                    placeholder="Ej: Mujer, Niño, Gimnasio, Adulto"
+                  />
+                </div>
+                <div class="field">
+                  <label for="prodBadge">Etiqueta destacada</label>
+                  <input type="text" id="prodBadge" placeholder="Ej: Nuevo, Más vendido" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Imagen del producto</label>
+                <div class="upload-box">
+                  <img
+                    src="/assets/logo.jpg"
+                    alt="Vista previa"
+                    id="prodImagePreview"
+                    class="upload-preview"
+                  />
+                  <div class="upload-controls">
+                    <input
+                      type="file"
+                      id="prodImageFile"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                    />
+                    <small id="uploadStatus">Sube una foto JPG, PNG o WEBP (máx. 6 MB)</small>
+                  </div>
+                </div>
+                <input
+                  type="text"
+                  id="prodImageUrl"
+                  placeholder="O pega una ruta / URL de imagen (opcional)"
+                />
+              </div>
+
+              <div class="field">
+                <label for="prodDescription">Descripción del producto</label>
+                <textarea
+                  id="prodDescription"
+                  rows="3"
+                  placeholder="Describe beneficios, tallas, sabor, modo de uso o materiales..."
+                ></textarea>
+              </div>
+
+              <div class="checkbox-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="prodActive" checked />
+                  Visible en la tienda
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="prodFeatured" />
+                  Producto destacado
+                </label>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="prodSaveBtn">
+                  Guardar Producto
+                </button>
+                <button type="button" class="btn btn-outline hidden" id="prodCancelEditBtn">
+                  Cancelar edición
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="list-toolbar">
+              <div>
+                <h2 class="card-title" style="margin-bottom: 0">Productos Registrados</h2>
+              </div>
+              <div class="list-filters">
+                <input
+                  type="search"
+                  id="adminSearchInput"
+                  placeholder="Buscar producto..."
+                  aria-label="Buscar producto"
+                />
+                <select id="adminCategoryFilter" aria-label="Filtrar por categoría">
+                  <option value="all">Todas las categorías</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="admin-product-list" id="adminProductList"></div>
+          </div>
+        </section>
+
+        <!-- TAB CATEGORÍAS -->
+        <section id="tabCategories" class="panel-grid hidden">
+          <div class="card">
+            <h2 class="card-title" id="catFormTitle">Nueva Categoría</h2>
+            <p class="card-subtitle">
+              Cada categoría dirige automáticamente a los clientes al WhatsApp correspondiente.
+            </p>
+
+            <form id="categoryForm">
+              <input type="hidden" id="catId" />
+
+              <div class="field">
+                <label for="catName">Nombre de la categoría *</label>
+                <input
+                  type="text"
+                  id="catName"
+                  placeholder="Ej: Vitaminas Infantiles o Calzado Deportivo"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="catGroup">Línea de WhatsApp y Sección *</label>
+                <select id="catGroup" required>
+                  <option value="salud">
+                    Vitaminas &amp; Suplementos (WhatsApp 313 344 6721)
+                  </option>
+                  <option value="moda">
+                    Ropa, Maquillaje, Cuidado &amp; Accesorios (WhatsApp 313 612 6191)
+                  </option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="catDesc">Descripción breve</label>
+                <textarea
+                  id="catDesc"
+                  rows="3"
+                  placeholder="Describe brevemente qué productos agrupa esta categoría..."
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="catSaveBtn">
+                  Guardar Categoría
+                </button>
+                <button type="button" class="btn btn-outline hidden" id="catCancelEditBtn">
+                  Cancelar edición
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Categorías Actuales</h2>
+            <p class="card-subtitle">
+              Edita o organiza las categorías visibles en el catálogo de clientes.
+            </p>
+            <div class="category-list" id="adminCategoryList"></div>
+          </div>
+        </section>
+
+        <!-- TAB ADMINISTRADORES -->
+        <section id="tabAdmins" class="panel-grid hidden">
+          <div class="card">
+            <h2 class="card-title">Crear Nuevo Administrador</h2>
+            <p class="card-subtitle">
+              Agrega otro usuario autorizado para administrar productos, precios, imágenes y categorías.
+            </p>
+
+            <form id="newAdminForm">
+              <div class="field">
+                <label for="newAdminDisplay">Nombre completo *</label>
+                <input
+                  type="text"
+                  id="newAdminDisplay"
+                  placeholder="Ej: Laura Alcaraz"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="newAdminUsername">Usuario de acceso *</label>
+                <input
+                  type="text"
+                  id="newAdminUsername"
+                  placeholder="Ej: LauraAlcaraz25"
+                  minlength="3"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="newAdminPassword">Contraseña *</label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="newAdminPassword"
+                    placeholder="Mínimo 6 caracteres"
+                    minlength="6"
+                    required
+                  />
+                  <button type="button" class="toggle-pass" data-toggle-target="newAdminPassword">
+                    Ver
+                  </button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="newAdminPasswordConfirm">Confirmar contraseña *</label>
+                <input
+                  type="password"
+                  id="newAdminPasswordConfirm"
+                  placeholder="Repite la contraseña"
+                  minlength="6"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="newAdminSaveBtn">
+                Crear Administrador
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Administradores Registrados</h2>
+            <p class="card-subtitle">
+              Personas con acceso al panel administrativo de Vitalook.
+            </p>
+            <div class="category-list" id="adminUsersList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="/js/admin.js"></script>
+  </body>
+</html>

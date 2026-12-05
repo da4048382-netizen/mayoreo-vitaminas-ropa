@@ -1,0 +1,12 @@
+{
+  "name": "vitalook-store",
+  "version": "1.0.0",
+  "description": "Vitalook — Tienda elegante de vitaminas, suplementos, moda para toda la familia, maquillaje, cuidado personal y accesorios.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
